@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مُنشئ الهوية والموك أب — تصدير JPG</title>
+  <meta name="description" content="ارفع شعارك وأسماء الألوان ومكونات الهوية وطبّقها فوراً على موك أب احترافية جاهزة للتصدير JPG." />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="هوية وموك أب" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #12161b;
+      --surface-2: #181d24;
+      --surface-3: #202731;
+      --border: #262d38;
+      --border-focus: #6e7888;
+      --text: #f3f5f8;
+      --muted: #98a2b3;
+      --accent: #f3f5f8;
+      --accent-text: #0b0d10;
+      --radius: 14px;
+      --shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding-bottom: 60px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 44px; height: 44px; border-radius: 11px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .brand p { font-size: 0.82rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: #4b5563; background: var(--surface-3); }
+    button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    button.primary:hover { background: #dfe3e8; }
+    .hidden { display: none !important; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 { font-size: 0.98rem; margin-bottom: 10px; }
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+    input[type="text"], input[type="range"] {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--border-focus); }
+    input[type="range"] { padding: 4px 0; accent-color: #f3f5f8; border: none; background: transparent; }
+
+    .upload-box {
+      border: 1px dashed #3c4654;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .upload-box:hover { border-color: #8894a6; }
+    .upload-preview {
+      max-height: 76px;
+      max-width: 100%;
+      margin: 8px auto 0;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .color-card {
+      display: grid;
+      grid-template-columns: 44px 1fr 86px;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-top: 8px;
+    }
+    .color-swatch-wrap {
+      position: relative;
+      width: 44px;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #3c4654;
+    }
+    .color-swatch-wrap input[type="color"] {
+      position: absolute;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      border: none;
+      cursor: pointer;
+      background: transparent;
+    }
+    .hex-input { font-family: ui-monospace, monospace; font-size: 0.8rem !important; direction: ltr; text-align: center; }
+
+    /* Custom Dropdown */
+    .cselect { position: relative; width: 100%; }
+    .cselect-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      text-align: right;
+      cursor: pointer;
+    }
+    .cselect-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: 0;
+      background: #141920;
+      border: 1px solid #303946;
+      border-radius: 12px;
+      padding: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      z-index: 60;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: 0.15s ease;
+    }
+    .cselect.open .cselect-menu { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .cselect-option {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .cselect-option:hover { background: var(--surface-3); }
+    .cselect-option.selected { background: #f3f5f8; color: #0b0d10; font-weight: 700; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn.active { background: #f3f5f8; color: #0b0d10; border-color: #f3f5f8; }
+
+    .canvas-stage {
+      background: #0d1014;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    canvas#mockupCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+
+    .thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .thumb-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .thumb-card span { display: block; font-size: 0.8rem; margin-bottom: 6px; color: var(--muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #f3f5f8;
+      color: #0b0d10;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="./icon.svg" alt="شعار مُنشئ الهوية والموك أب" />
+        <div>
+          <h1>مُنشئ الهوية والموك أب</h1>
+          <p>ارفع شعارك وأسماء الألوان وصدّر موك أب JPG جاهزة للعرض</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="presetBtn" type="button">هوية تجريبية</button>
+        <button id="exportAllBtn" class="primary" type="button">تصدير الكل JPG</button>
+        <button id="installBtn" type="button" class="primary hidden">تثبيت التطبيق</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>1. الشعار ومكونات الهوية</h2>
+
+          <div class="upload-box" id="uploadBox">
+            <input type="file" id="logoInput" accept="image/*" class="hidden" />
+            <div id="uploadText">اضغط لرفع الشعار (PNG / SVG / JPG)</div>
+            <img id="logoPreview" class="upload-preview hidden" alt="معاينة الشعار" />
+          </div>
+
+          <label class="field-label">حجم الشعار داخل الموك أب</label>
+          <input type="range" id="logoScale" min="60" max="150" value="100" />
+
+          <label class="field-label" for="brandName">اسم العلامة التجارية</label>
+          <input id="brandName" type="text" value="نسيج" />
+
+          <label class="field-label" for="tagline">الشعار اللفظي / الوصف المختصر</label>
+          <input id="tagline" type="text" value="هويات بصرية دقيقة وحلول تصميم معاصرة" />
+
+          <label class="field-label" for="contactInfo">الموقع أو التواصل</label>
+          <input id="contactInfo" type="text" value="hello@naseej.design • naseej.design" />
+
+          <label class="field-label">طابع الخط</label>
+          <div id="fontSelect" class="cselect"></div>
+        </div>
+
+        <div class="card">
+          <h2>2. الألوان وأسماؤها</h2>
+
+          <div class="color-card">
+            <div class="color-swatch-wrap"><input type="color" id="cPrimary" value="#f3f5f8" /></div>
+            <input type="text" id="nPrimary" value="أبيض نقي" placeholder="اسم اللون الأساسي" />
+            <input type="text" id="hPrimary" class="hex-input" value="#F3F5F8" />
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch-wrap"><input type="color" id="cSecondary" value="#14181f" /></div>
+            <input type="text" id="nSecondary" value="فحمي داكن" placeholder="اسم اللون الثانوي" />
+            <input type="text" id="hSecondary" class="hex-input" value="#14181F" />
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch-wrap"><input type="color" id="cAccent" value="#9aa5b4" /></div>
+            <input type="text" id="nAccent" value="رمادي معدني" placeholder="اسم لون التمييز" />
+            <input type="text" id="hAccent" class="hex-input" value="#9AA5B4" />
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch-wrap"><input type="color" id="cBg" value="#e9edf2" /></div>
+            <input type="text" id="nBg" value="ورق مطفي" placeholder="اسم لون الخلفية" />
+            <input type="text" id="hBg" class="hex-input" value="#E9EDF2" />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>3. معاينة الموك أب وتصدير JPG</h2>
+          <div class="tabs" id="tabs">
+            <button class="chip tab-btn active" type="button" data-scene="card">بطاقة أعمال</button>
+            <button class="chip tab-btn" type="button" data-scene="social">منشور سوشيال</button>
+            <button class="chip tab-btn" type="button" data-scene="packaging">عبوة وتغليف</button>
+            <button class="chip tab-btn" type="button" data-scene="tote">حقيبة قماشية</button>
+            <button class="chip tab-btn" type="button" data-scene="guide">لوحة دليل الهوية</button>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="mockupCanvas" width="1280" height="800"></canvas>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button id="exportCurrentBtn" class="primary" type="button">تحميل المشهد الحالي JPG</button>
+            <button id="saveStateBtn" type="button">حفظ الهوية في المتصفح</button>
+          </div>
+          <p class="hint">يتم التصدير بجودة عالية بصيغة JPG مباشرة من المتصفح دون رفع ملفاتك لأي خادم.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SCENES = [
+      { id: 'card', label: 'بطاقة أعمال' },
+      { id: 'social', label: 'منشور سوشيال' },
+      { id: 'packaging', label: 'عبوة وتغليف' },
+      { id: 'tote', label: 'حقيبة قماشية' },
+      { id: 'guide', label: 'لوحة دليل الهوية' }
+    ];
+
+    const FONT_OPTIONS = [
+      { label: 'حديث واضح (Sans)', value: 'system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif' },
+      { label: 'تحريري كلاسيكي (Serif)', value: 'Georgia, "Times New Roman", serif' },
+      { label: 'تقني هندسي (Mono)', value: 'ui-monospace, SFMono-Regular, Menlo, monospace' }
+    ];
+
+    let activeScene = 'card';
+    let fontFamily = FONT_OPTIONS[0].value;
+    let uploadedLogo = null;
+
+    // Custom Dropdown
+    const fontSelect = document.getElementById('fontSelect');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'cselect-trigger';
+    const triggerLabel = document.createElement('span');
+    triggerLabel.textContent = FONT_OPTIONS[0].label;
+    trigger.append(triggerLabel);
+    const menu = document.createElement('div');
+    menu.className = 'cselect-menu';
+    FONT_OPTIONS.forEach((opt, i) => {
+      const item = document.createElement('div');
+      item.className = 'cselect-option' + (i === 0 ? ' selected' : '');
+      item.innerHTML = `<span>${opt.label}</span><span>✓</span>`;
+      item.onclick = (e) => {
+        e.stopPropagation();
+        fontFamily = opt.value;
+        triggerLabel.textContent = opt.label;
+        menu.querySelectorAll('.cselect-option').forEach(el => el.classList.remove('selected'));
+        item.classList.add('selected');
+        fontSelect.classList.remove('open');
+        renderScene(activeScene);
+      };
+      menu.appendChild(item);
+    });
+    trigger.onclick = (e) => { e.stopPropagation(); fontSelect.classList.toggle('open'); };
+    fontSelect.append(trigger, menu);
+    document.addEventListener('click', () => fontSelect.classList.remove('open'));
+
+    const els = {
+      uploadBox: document.getElementById('uploadBox'),
+      logoInput: document.getElementById('logoInput'),
+      uploadText: document.getElementById('uploadText'),
+      logoPreview: document.getElementById('logoPreview'),
+      logoScale: document.getElementById('logoScale'),
+      brandName: document.getElementById('brandName'),
+      tagline: document.getElementById('tagline'),
+      contactInfo: document.getElementById('contactInfo'),
+      cPrimary: document.getElementById('cPrimary'),
+      cSecondary: document.getElementById('cSecondary'),
+      cAccent: document.getElementById('cAccent'),
+      cBg: document.getElementById('cBg'),
+      nPrimary: document.getElementById('nPrimary'),
+      nSecondary: document.getElementById('nSecondary'),
+      nAccent: document.getElementById('nAccent'),
+      nBg: document.getElementById('nBg'),
+      hPrimary: document.getElementById('hPrimary'),
+      hSecondary: document.getElementById('hSecondary'),
+      hAccent: document.getElementById('hAccent'),
+      hBg: document.getElementById('hBg'),
+      canvas: document.getElementById('mockupCanvas'),
+      toast: document.getElementById('toast')
+    };
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      setTimeout(() => els.toast.classList.remove('show'), 1800);
+    }
+
+    function bindColorPair(picker, hexInput) {
+      picker.addEventListener('input', () => {
+        hexInput.value = picker.value.toUpperCase();
+        renderScene(activeScene);
+      });
+      hexInput.addEventListener('input', () => {
+        const val = hexInput.value.trim();
+        if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+          picker.value = val;
+          renderScene(activeScene);
+        }
+      });
+    }
+    bindColorPair(els.cPrimary, els.hPrimary);
+    bindColorPair(els.cSecondary, els.hSecondary);
+    bindColorPair(els.cAccent, els.hAccent);
+    bindColorPair(els.cBg, els.hBg);
+
+    els.uploadBox.addEventListener('click', () => els.logoInput.click());
+    els.logoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedLogo = img;
+          els.logoPreview.src = reader.result;
+          els.logoPreview.classList.remove('hidden');
+          els.uploadText.textContent = file.name;
+          renderScene(activeScene);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawLogo(ctx, cx, cy, maxW, maxH) {
+      const scaleFactor = Number(els.logoScale.value || 100) / 100;
+      const mw = maxW * scaleFactor;
+      const mh = maxH * scaleFactor;
+      if (uploadedLogo) {
+        const ratio = Math.min(mw / uploadedLogo.width, mh / uploadedLogo.height);
+        const w = uploadedLogo.width * ratio;
+        const h = uploadedLogo.height * ratio;
+        ctx.drawImage(uploadedLogo, cx - w / 2, cy - h / 2, w, h);
+      } else {
+        ctx.save();
+        ctx.fillStyle = els.cPrimary.value;
+        ctx.font = `700 ${Math.round(mh * 0.45)}px ${fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(els.brandName.value || 'BRAND', cx, cy);
+        ctx.restore();
+      }
+    }
+
+    function getPalette() {
+      return [
+        { name: els.nPrimary.value || 'أساسي', hex: els.cPrimary.value.toUpperCase() },
+        { name: els.nSecondary.value || 'ثانوي', hex: els.cSecondary.value.toUpperCase() },
+        { name: els.nAccent.value || 'تمييز', hex: els.cAccent.value.toUpperCase() },
+        { name: els.nBg.value || 'خلفية', hex: els.cBg.value.toUpperCase() }
+      ];
+    }
+
+    function renderScene(sceneId) {
+      const ctx = els.canvas.getContext('2d');
+      const W = els.canvas.width;
+      const H = els.canvas.height;
+      const pal = getPalette();
+
+      // Backdrop
+      ctx.fillStyle = pal[3].hex;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle studio vignette
+      const grad = ctx.createRadialGradient(W/2, H/2, 120, W/2, H/2, 820);
+      grad.addColorStop(0, 'rgba(255,255,255,0.08)');
+      grad.addColorStop(1, 'rgba(0,0,0,0.28)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      if (sceneId === 'card') {
+        // Front Card
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.35)';
+        ctx.shadowBlur = 34;
+        ctx.shadowOffsetY = 18;
+        roundRect(ctx, 110, 170, 520, 310, 24);
+        ctx.fillStyle = pal[1].hex;
+        ctx.fill();
+        ctx.restore();
+
+        drawLogo(ctx, 370, 310, 260, 120);
+        ctx.fillStyle = pal[2].hex;
+        ctx.font = `500 20px ${fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(els.tagline.value || '', 370, 415);
+
+        // Back Card
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.28)';
+        ctx.shadowBlur = 30;
+        ctx.shadowOffsetY = 16;
+        roundRect(ctx, 650, 320, 520, 310, 24);
+        ctx.fillStyle = pal[0].hex;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = pal[1].hex;
+        ctx.font = `700 34px ${fontFamily}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(els.brandName.value || '', 1110, 415);
+        ctx.fillStyle = pal[2].hex;
+        ctx.font = `400 20px ${fontFamily}`;
+        ctx.fillText(els.contactInfo.value || '', 1110, 560);
+      } else if (sceneId === 'social') {
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.35)';
+        ctx.shadowBlur = 40;
+        roundRect(ctx, 340, 70, 600, 660, 28);
+        ctx.fillStyle = pal[1].hex;
+        ctx.fill();
+        ctx.restore();
+
+        // Accent bar
+        ctx.fillStyle = pal[2].hex;
+        ctx.fillRect(340, 70, 600, 14);
+
+        drawLogo(ctx, 640, 300, 320, 150);
+        ctx.fillStyle = pal[0].hex;
+        ctx.font = `700 44px ${fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(els.brandName.value || '', 640, 465);
+        ctx.fillStyle = pal[2].hex;
+        ctx.font = `400 24px ${fontFamily}`;
+        ctx.fillText(els.tagline.value || '', 640, 525);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = `400 18px ${fontFamily}`;
+        ctx.fillText(els.contactInfo.value || '', 640, 665);
+      } else if (sceneId === 'packaging') {
+        // Box front
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.35)';
+        ctx.shadowBlur = 36;
+        roundRect(ctx, 360, 130, 360, 540, 18);
+        ctx.fillStyle = pal[1].hex;
+        ctx.fill();
+        ctx.restore();
+        drawLogo(ctx, 540, 340, 220, 120);
+        ctx.fillStyle = pal[2].hex;
+        ctx.font = `500 20px ${fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(els.brandName.value || '', 540, 540);
+
+        // Box side
+        roundRect(ctx, 720, 155, 200, 515, 14);
+        ctx.fillStyle = pal[2].hex;
+        ctx.fill();
+        ctx.fillStyle = pal[1].hex;
+        ctx.font = `600 18px ${fontFamily}`;
+        ctx.fillText(els.contactInfo.value || '', 820, 610);
+      } else if (sceneId === 'tote') {
+        // Handles
+        ctx.strokeStyle = pal[1].hex;
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.arc(640, 220, 110, Math.PI, 0);
+        ctx.stroke();
+
+        // Bag body
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.32)';
+        ctx.shadowBlur = 36;
+        roundRect(ctx, 410, 220, 460, 510, 20);
+        ctx.fillStyle = pal[0].hex;
+        ctx.fill();
+        ctx.restore();
+
+        drawLogo(ctx, 640, 445, 260, 140);
+        ctx.fillStyle = pal[1].hex;
+        ctx.font = `500 20px ${fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(els.tagline.value || '', 640, 590);
+      } else if (sceneId === 'guide') {
+        roundRect(ctx, 70, 70, 1140, 660, 26);
+        ctx.fillStyle = pal[1].hex;
+        ctx.fill();
+
+        drawLogo(ctx, 980, 220, 260, 120);
+        ctx.fillStyle = pal[0].hex;
+        ctx.font = `700 40px ${fontFamily}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(els.brandName.value || '', 1150, 390);
+        ctx.fillStyle = pal[2].hex;
+        ctx.font = `400 22px ${fontFamily}`;
+        ctx.fillText(els.tagline.value || '', 1150, 440);
+
+        // Color swatches with Arabic names
+        pal.forEach((item, idx) => {
+          const x = 140 + idx * 245;
+          const y = 510;
+          roundRect(ctx, x, y, 220, 120, 14);
+          ctx.fillStyle = item.hex;
+          ctx.fill();
+          ctx.fillStyle = '#0b0d10';
+          ctx.fillRect(x, y + 132, 220, 58);
+          ctx.fillStyle = '#f3f5f8';
+          ctx.font = `700 18px ${fontFamily}`;
+          ctx.textAlign = 'right';
+          ctx.fillText(item.name, x + 208, y + 156);
+          ctx.fillStyle = '#98a2b3';
+          ctx.font = '14px ui-monospace, monospace';
+          ctx.fillText(item.hex, x + 208, y + 180);
+        });
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeScene = btn.dataset.scene;
+        renderScene(activeScene);
+      });
+    });
+
+    ['logoScale', 'brandName', 'tagline', 'contactInfo', 'nPrimary', 'nSecondary', 'nAccent', 'nBg'].forEach((id) => {
+      els[id].addEventListener('input', () => renderScene(activeScene));
+    });
+
+    function downloadJpg(sceneId, filename) {
+      renderScene(sceneId);
+      const url = els.canvas.toDataURL('image/jpeg', 0.94);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+    }
+
+    document.getElementById('exportCurrentBtn').addEventListener('click', () => {
+      downloadJpg(activeScene, `mockup-${activeScene}.jpg`);
+      renderScene(activeScene);
+      showToast('تم تصدير JPG بنجاح');
+    });
+
+    document.getElementById('exportAllBtn').addEventListener('click', () => {
+      const prev = activeScene;
+      SCENES.forEach((sc, i) => {
+        setTimeout(() => {
+          downloadJpg(sc.id, `mockup-${sc.id}.jpg`);
+          if (i === SCENES.length - 1) {
+            activeScene = prev;
+            renderScene(prev);
+            showToast('تم تصدير جميع المشاهد JPG');
+          }
+        }, i * 260);
+      });
+    });
+
+    document.getElementById('presetBtn').addEventListener('click', () => {
+      els.brandName.value = 'أثر';
+      els.tagline.value = 'تصميم هويات بصرية واضحة ومستدامة';
+      els.contactInfo.value = 'studio@athar.design • athar.design';
+      els.cPrimary.value = '#f5f7fa'; els.hPrimary.value = '#F5F7FA'; els.nPrimary.value = 'أبيض نقي';
+      els.cSecondary.value = '#0f1318'; els.hSecondary.value = '#0F1318'; els.nSecondary.value = 'أسود كربوني';
+      els.cAccent.value = '#8f9aa8'; els.hAccent.value = '#8F9AA8'; els.nAccent.value = 'رمادي فضي';
+      els.cBg.value = '#dfe4ea'; els.hBg.value = '#DFE4EA'; els.nBg.value = 'رمادي فاتح';
+      renderScene(activeScene);
+      showToast('تم تطبيق هوية تجريبية');
+    });
+
+    document.getElementById('saveStateBtn').addEventListener('click', () => {
+      const data = {
+        brandName: els.brandName.value,
+        tagline: els.tagline.value,
+        contactInfo: els.contactInfo.value,
+        colors: {
+          p: els.cPrimary.value, pn: els.nPrimary.value,
+          s: els.cSecondary.value, sn: els.nSecondary.value,
+          a: els.cAccent.value, an: els.nAccent.value,
+          b: els.cBg.value, bn: els.nBg.value
+        }
+      };
+      localStorage.setItem('brandmock_state', JSON.stringify(data));
+      showToast('تم حفظ الهوية في المتصفح');
+    });
+
+    // PWA Install
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.remove('hidden');
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.classList.add('hidden');
+    });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    renderScene(activeScene);
+  </script>
+</body>
+</html>
